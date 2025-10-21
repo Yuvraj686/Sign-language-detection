@@ -34,12 +34,12 @@ export default function Home() {
 
   const handleStream = useCallback((newStream: MediaStream | null) => {
     setStream(newStream);
-    if (newStream === null) {
+    if (newStream === null && cameraActive) {
       setError("Failed to access camera");
     } else {
       setError(null);
     }
-  }, []);
+  }, [cameraActive]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -93,29 +93,29 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-12 p-6 bg-muted rounded-lg">
-            <h3 className="text-xl font-semibold mb-4">About SignSpeak</h3>
-            <p className="text-muted-foreground mb-4">
+          <div className="mt-12 p-6 bg-muted rounded-lg" data-testid="section-about">
+            <h3 className="text-xl font-semibold mb-4" data-testid="text-about-title">About SignSpeak</h3>
+            <p className="text-muted-foreground mb-4" data-testid="text-about-description">
               SignSpeak uses advanced machine learning models to recognize American Sign Language (ASL)
               gestures in real-time. The application runs entirely in your browser, ensuring your
               privacy and security.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-              <div className="p-4 bg-background rounded-md">
-                <h4 className="font-semibold mb-2">Private & Secure</h4>
-                <p className="text-sm text-muted-foreground">
+              <div className="p-4 bg-background rounded-md" data-testid="card-feature-privacy">
+                <h4 className="font-semibold mb-2" data-testid="text-feature-privacy-title">Private & Secure</h4>
+                <p className="text-sm text-muted-foreground" data-testid="text-feature-privacy-description">
                   All processing happens locally. Your camera feed never leaves your device.
                 </p>
               </div>
-              <div className="p-4 bg-background rounded-md">
-                <h4 className="font-semibold mb-2">Real-time Detection</h4>
-                <p className="text-sm text-muted-foreground">
+              <div className="p-4 bg-background rounded-md" data-testid="card-feature-realtime">
+                <h4 className="font-semibold mb-2" data-testid="text-feature-realtime-title">Real-time Detection</h4>
+                <p className="text-sm text-muted-foreground" data-testid="text-feature-realtime-description">
                   Instant translation as you make gestures, with confidence scores.
                 </p>
               </div>
-              <div className="p-4 bg-background rounded-md">
-                <h4 className="font-semibold mb-2">Works Everywhere</h4>
-                <p className="text-sm text-muted-foreground">
+              <div className="p-4 bg-background rounded-md" data-testid="card-feature-compatible">
+                <h4 className="font-semibold mb-2" data-testid="text-feature-compatible-title">Works Everywhere</h4>
+                <p className="text-sm text-muted-foreground" data-testid="text-feature-compatible-description">
                   Optimized for both desktop and mobile devices with responsive design.
                 </p>
               </div>

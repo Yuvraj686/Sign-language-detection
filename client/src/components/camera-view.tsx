@@ -175,11 +175,11 @@ export function CameraView({
         )}
 
         {permissionDenied && (
-          <div className="absolute inset-0 flex items-center justify-center bg-muted z-10">
+          <div className="absolute inset-0 flex items-center justify-center bg-muted z-10" data-testid="container-camera-denied">
             <div className="text-center p-6 max-w-md">
-              <AlertCircle className="h-12 w-12 text-destructive mx-auto mb-4" />
-              <h3 className="text-lg font-semibold mb-2">Camera Access Denied</h3>
-              <p className="text-sm text-muted-foreground">
+              <AlertCircle className="h-12 w-12 text-destructive mx-auto mb-4" data-testid="icon-camera-denied" />
+              <h3 className="text-lg font-semibold mb-2" data-testid="text-camera-denied-title">Camera Access Denied</h3>
+              <p className="text-sm text-muted-foreground" data-testid="text-camera-denied-description">
                 Please allow camera access in your browser settings to use sign language detection.
               </p>
             </div>
@@ -187,10 +187,10 @@ export function CameraView({
         )}
 
         {!isActive && !permissionDenied && !error && (
-          <div className="absolute inset-0 flex items-center justify-center bg-muted">
+          <div className="absolute inset-0 flex items-center justify-center bg-muted" data-testid="container-camera-off">
             <div className="text-center">
-              <Camera className="h-16 w-16 text-muted-foreground mx-auto mb-4 opacity-50" />
-              <p className="text-sm text-muted-foreground">Camera is off</p>
+              <Camera className="h-16 w-16 text-muted-foreground mx-auto mb-4 opacity-50" data-testid="icon-camera-off" />
+              <p className="text-sm text-muted-foreground" data-testid="text-camera-off">Camera is off</p>
             </div>
           </div>
         )}

@@ -57,9 +57,9 @@ export function DetectionResults({
                 </div>
               </div>
             ) : (
-              <div className="text-center">
-                <MessageSquare className="h-12 w-12 text-muted-foreground mx-auto mb-2 opacity-50" />
-                <p className="text-sm text-muted-foreground">
+              <div className="text-center" data-testid="container-no-gesture">
+                <MessageSquare className="h-12 w-12 text-muted-foreground mx-auto mb-2 opacity-50" data-testid="icon-no-gesture" />
+                <p className="text-sm text-muted-foreground" data-testid="text-no-gesture">
                   No gesture detected yet
                 </p>
               </div>
@@ -97,8 +97,8 @@ export function DetectionResults({
         )}
 
         {history.length === 0 && !currentGesture && (
-          <div className="text-center py-8">
-            <p className="text-sm text-muted-foreground">
+          <div className="text-center py-8" data-testid="container-empty-history">
+            <p className="text-sm text-muted-foreground" data-testid="text-empty-history">
               Start the camera and make a gesture to begin translation
             </p>
           </div>
